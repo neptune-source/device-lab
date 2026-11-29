@@ -48,7 +48,8 @@ bash scripts/collect.sh <run id>      # decrypts reports, writes runs/<id>/SUMMA
 Then on your own app:
 
 ```bash
-gh workflow run agent-testers.yml -f source_repo=you/app -f app_id=com.you.app \
+gh secret set SOURCE_REPO -b you/app; gh secret set APP_ID -b com.you.app   # never public inputs
+gh workflow run agent-testers.yml \
   -f android_personas=anna,malik -f ios_personas=clara,jonas
 ```
 
