@@ -4,7 +4,8 @@
   ],
   "builds": [
     "875f69758343f1895c383a51e14e98489b5aef1e1eb47362dcb73f24ef7ce7f8",
-    "4052fddc549cff15af981b6aebc890bfda99015819db822757cf8ac2086cc6e5"
+    "4052fddc549cff15af981b6aebc890bfda99015819db822757cf8ac2086cc6e5",
+    "eaa65be2f17d293d5e424619af1878f3acc41a7c5af66b9ceaa11583fa2b2c1d"
   ],
   "pinned": {
     ".github/workflows/agent-testers.yml": "176c45ca4253813946ee1f3dd5e8630cd31ca5d3360c7dd8766e7e3d543bf59c",
