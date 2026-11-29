@@ -3,14 +3,16 @@
 English · [简体中文](../i18n/zh-CN/docs/configuration.md) · [日本語](../i18n/ja/docs/configuration.md) · [Español](../i18n/es/docs/configuration.md) · [Português](../i18n/pt-BR/docs/configuration.md) · [Tiếng Việt](../i18n/vi/docs/configuration.md) · [Türkçe](../i18n/tr/docs/configuration.md)
 
 ```bash
-gh workflow run agent-testers.yml -f source_repo=you/app -f app_id=com.you.app \
+gh secret set SOURCE_REPO -b you/app; gh secret set APP_ID -b com.you.app   # never public inputs
+gh workflow run agent-testers.yml \
   -f android_personas=anna,malik -f ios_personas=clara,jonas
 ```
 
 | Input | |
 |---|---|
-| `source_repo`, `ref` | App repo and branch (empty = this repo). Private repo: add a read-only `SOURCE_REPO_TOKEN` secret |
-| `app_dir`, `app_id` | App folder, Android package / iOS bundle id (if the other platform uses another id, it is read from its built app) |
+| `SOURCE_REPO` secret, `ref` input | App repo (secret, empty = this repo) and branch. Private repo: add a read-only `SOURCE_REPO_TOKEN` secret |
+| `prebuilt_ios_run` | Run id of an encrypted iOS Simulator build made by the app repo (artifact name in the `SOURCE_IOS_ARTIFACT` secret). Every build, prebuilt or built here, must have its SHA-256 in `gate/allowlist.json` `builds`, or the run stops |
+| `app_dir` input, `APP_ID` secret | App folder, Android package / iOS bundle id (if the other platform uses another id, it is read from its built app) |
 | `android_personas`, `ios_personas` | Ids from [personas.json](../personas.json), one phone each, `all`, or `none` to skip a platform. 20 ready: 14 languages, right to left, tablets, text from small to the largest accessibility size, increased contrast, reduced motion, a color blindness filter and a flaky network |
 | `brief` | Agent instructions: [AGENT_BRIEF.md](../AGENT_BRIEF.md) to explore, [briefs/improve.md](../briefs/improve.md) for an improvement report, [briefs/map.md](../briefs/map.md) to find every screen for the [dashboard](dashboard.md) map, or your own for one feature |
 | `bug_report` | A bug to reproduce instead of exploring: an issue (`owner/repo#123` or its URL) or the steps as text. Each agent follows it on its own device ([briefs/reproduce.md](../briefs/reproduce.md)) |

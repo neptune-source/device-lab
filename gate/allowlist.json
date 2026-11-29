@@ -3,10 +3,11 @@
     "workflow_dispatch"
   ],
   "builds": [
-    "875f69758343f1895c383a51e14e98489b5aef1e1eb47362dcb73f24ef7ce7f8"
+    "875f69758343f1895c383a51e14e98489b5aef1e1eb47362dcb73f24ef7ce7f8",
+    "4052fddc549cff15af981b6aebc890bfda99015819db822757cf8ac2086cc6e5"
   ],
   "pinned": {
-    ".github/workflows/agent-testers.yml": "e6636fce6f401f3709e4c17711a7fab4679fe376f66b8bf40f216820427292d7",
+    ".github/workflows/agent-testers.yml": "176c45ca4253813946ee1f3dd5e8630cd31ca5d3360c7dd8766e7e3d543bf59c",
     "gate/gate.py": "bf8ca4b1721c3f4099acc26d148abe7dbc63d818f2e938159a3ca262d72db7e8"
   },
   "actors": [
