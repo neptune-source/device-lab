@@ -58,4 +58,13 @@ if [ -n "$REC" ]; then
   for _ in $(seq 1 30); do kill -0 "$REC" 2>/dev/null || break; sleep 1; done
   cat "$RUNNER_TEMP/rec.log"; ls -l "results/$PERSONA/video"
 fi
+# Crash reports of the app (Simulator crashes land in the Mac's DiagnosticReports).
+# Copied into results/ so they are encrypted with the rest; only a count is printed.
+EXE=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$APP/Info.plist" 2>/dev/null)
+if [ -n "$EXE" ]; then
+  mkdir -p "results/$PERSONA/crashes"
+  find "$HOME/Library/Logs/DiagnosticReports" -maxdepth 2 -type f \( -name "$EXE-*.ips" -o -name "$EXE-*.crash" \) \
+    -exec cp {} "results/$PERSONA/crashes/" \; 2>/dev/null
+  echo "Crash reports collected: $(ls "results/$PERSONA/crashes" | wc -l)"
+fi
 echo "Agent finished (exit $CODE), $(ls "results/$PERSONA" | wc -l) files"
